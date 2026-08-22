@@ -1,0 +1,58 @@
+name: MacDLNAServer
+options:
+  bundleIdPrefix: com.macdlnaserver
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    COMBINE_HIDPI_IMAGES: YES
+targets:
+  DLNACore:
+    type: framework
+    platform: macOS
+    sources:
+      - Sources/DLNACore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macdlnaserver.DLNACore
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+    scheme:
+      testTargets:
+        - DLNACoreTests
+  MacDLNAServer:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/MacDLNAServer
+      - AppBundle/Assets.xcassets
+    dependencies:
+      - target: DLNACore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macdlnaserver.app
+        PRODUCT_NAME: MacDLNAServer
+        INFOPLIST_FILE: AppBundle/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: AppBundle/MacDLNAServer.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        INFOPLIST_KEY_LSUIElement: YES
+    scheme: {}
+  DLNACoreSmoke:
+    type: tool
+    platform: macOS
+    sources:
+      - Tests/DLNACoreTests
+    dependencies:
+      - target: DLNACore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macdlnaserver.smoke
+        GENERATE_INFOPLIST_FILE: YES

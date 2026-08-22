@@ -1,0 +1,61 @@
+Mac DLNA Server — tester notes
+================================
+
+What it is
+----------
+A macOS menu-bar app. It shares a folder of videos/music/photos so an LG webOS
+TV (or any DLNA renderer on the same Wi-Fi) can browse and play them.
+
+Requirements
+------------
+- Mac: macOS 13 or later, Apple Silicon (M1 or newer)
+- TV: same LAN as the Mac (not a guest/isolated Wi-Fi network)
+- Turn off VPN on the Mac while testing discovery
+
+First launch (Gatekeeper)
+-------------------------
+This build is ad-hoc signed (not from the App Store). macOS may say it
+"cannot be opened because the developer cannot be verified."
+
+  1. Right-click "Mac DLNA Server.app" → Open → Open
+  or in Terminal:
+     xattr -dr com.apple.quarantine "/path/to/Mac DLNA Server.app"
+
+macOS Firewall may ask to allow incoming connections — click Allow.
+Local Network permission (macOS Sequoia+) — click Allow.
+
+How to run
+----------
+1. Double-click "Mac DLNA Server.app".
+   There is NO Dock icon. Look in the menu bar (top-right) for a TV icon.
+
+2. Click the TV icon.
+   - Change Folder… (or drop a folder) — pick a folder with .mp4 / .mkv
+   - Turn on "Start Server"
+   - Confirm it shows Active and a LAN IP, e.g. 192.168.1.20:8080
+   - Optional: turn on "Keep running with lid closed" and plug in the
+     power adapter if you will close the MacBook while the TV plays
+
+3. On the LG TV:
+   Photo & Video (or Music) → connected devices → "Mac DLNA Server"
+   Browse and play. Seeking/scrubbing should work.
+
+If the TV cannot see the Mac
+----------------------------
+- Menu bar must say Active, not Stopped, and IP must not be "—"
+- Mac and TV on the same subnet; disable VPN / iCloud Private Relay
+- Guest Wi-Fi with client isolation will block DLNA
+- Quit and reopen the app, then Start Server again
+
+Quit
+----
+Click the TV icon → Quit. (Or Activity Monitor → MacDLNAServer)
+
+What to report if something fails
+---------------------------------
+- Mac model + macOS version
+- TV model
+- Whether the menu bar showed Active + IP
+- Whether the TV listed "Mac DLNA Server"
+- Whether play started / seek worked
+- Any firewall or permission dialogs
